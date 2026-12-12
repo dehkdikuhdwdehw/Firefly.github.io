@@ -1309,6 +1309,8 @@ main { position: relative; z-index: 3; }
   animation: fadeUp 0.4s ease both;
 }
 .chat__login[hidden] { display: none; }
+/* 在线模式没有二维码，单列铺满 */
+.chat__login.is-byok { grid-template-columns: minmax(0, 1fr); }
 .login__qrwrap { text-align: center; }
 .login__qr {
   background: #fff;

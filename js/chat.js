@@ -354,6 +354,9 @@
     } else if (AI.byok) {
       els.badge.textContent = "DeepSeek · 自带 Key";
       els.badge.dataset.tone = "ai";
+    } else if (!AI.available && !AI.byok) {
+      els.badge.textContent = "待连接";
+      els.badge.dataset.tone = "warn";
     } else if (!AI.available) {
       els.badge.textContent = "AI 不可用";
       els.badge.dataset.tone = "warn";
@@ -396,12 +399,20 @@
     if (els.modeBtns[1]) {
       const usable = AI.available || AI.byok;
       // 不要 disabled：随时可点开，由面板说明怎么连
-      els.modeBtns[1].classList.toggle("is-offline", false);
+      els.modeBtns[1].classList.toggle("is-offline", !usable);
       els.modeBtns[1].setAttribute("aria-disabled", "false");
       els.modeBtns[1].title = AI.available
         ? "使用本机服务里的 DeepSeek 账号"
         : (AI.byok ? "已填入自带 Key，点此进入 AI 模式" : "填入你自己的 DeepSeek API Key 即可使用");
       if (!usable && mode === "ai") { /* 面板会给出引导 */ }
+    }
+    // 底部说明按实际接法更新
+    if (mode === "ai" && els.chatNote) {
+      els.chatNote.textContent = AI.byok
+        ? "AI 模式 · 自带 Key · 请求直接从你的浏览器发往 api.deepseek.com"
+        : (AI.available
+            ? "AI 模式 · 本机 server.mjs 代理到 DeepSeek · Key 只存在服务端"
+            : "AI 模式 · 在线版需要填入你自己的 DeepSeek API Key");
     }
     updateBadge();
     return AI;
@@ -414,6 +425,7 @@
     els.login.classList.add("is-open");
     const useServer = AI.available;
     // 两块内容互斥显示：本机服务（扫码）/ 在线（自带 Key）
+    if (els.login) els.login.classList.toggle("is-byok", !useServer);
     if (els.serverBlock) els.serverBlock.hidden = !useServer;
     if (els.qrWrap) els.qrWrap.hidden = !useServer;
     if (els.byokBlock) els.byokBlock.hidden = useServer;
@@ -466,7 +478,7 @@
     showLogin(fromClick);
     if (els.title) els.title.textContent = "在线模式 · 填入你自己的 DeepSeek API Key";
     if (els.status) {
-      els.status.textContent = "Key 只保存在你自己的浏览器里，请求直接从浏览器发往 api.deepseek.com，不经过本站任何服务器。";
+      els.status.textContent = "";         // 具体说明放在 byok 块里，避免重复
       els.status.dataset.tone = "";
     }
     if (els.keyErr) els.keyErr.textContent = "";
