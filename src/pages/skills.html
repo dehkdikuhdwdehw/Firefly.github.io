@@ -1,0 +1,152 @@
+<section class="sec sec--skills" id="skills">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="sec__kicker">02 / COMBAT</p>
+      <h2 class="sec__title">技能机制</h2>
+      <p class="sec__lead">
+        通过终结技进入「完全燃烧」获得技能强化：击破能力与击破伤害提高，并可对非火属性弱点的敌人造成部分削韧；
+        秘技或强化战技还能为敌方添加火属性弱点。
+      </p>
+    </header>
+
+    <div class="state-row reveal">
+      <div class="state-chip"><b>完全燃烧</b><span>行动提前 100%</span></div>
+      <div class="state-chip"><b>+60</b><span>速度提升</span></div>
+      <div class="state-chip"><b>+50%</b><span>弱点击破效率</span></div>
+      <div class="state-chip"><b>+20%</b><span>击破伤害</span></div>
+      <div class="state-chip"><b>70</b><span>倒计时固定速度</span></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tabs__bar reveal" role="tablist" aria-label="技能分类">
+        <button role="tab" id="tab-basic" aria-controls="pn-basic" aria-selected="true" class="is-active" type="button">普攻</button>
+        <button role="tab" id="tab-skill" aria-controls="pn-skill" aria-selected="false" type="button">战技</button>
+        <button role="tab" id="tab-ult" aria-controls="pn-ult" aria-selected="false" type="button">终结技</button>
+        <button role="tab" id="tab-talent" aria-controls="pn-talent" aria-selected="false" type="button">天赋</button>
+        <button role="tab" id="tab-tech" aria-controls="pn-tech" aria-selected="false" type="button">秘技</button>
+      </div>
+
+      <div class="tabs__panels">
+        <div class="tabs__panel is-active" id="pn-basic" role="tabpanel" aria-labelledby="tab-basic">
+          <article class="skill">
+            <div class="skill__head">
+              <span class="skill__type">普攻 · 单攻</span>
+              <h3>指令-闪燃推进</h3>
+              <ul class="skill__nums"><li>能量 <b>+20</b></li><li>战技点 <b>+1</b></li><li>削韧 <b>10</b></li></ul>
+            </div>
+            <p class="skill__desc">对指定敌方单体造成等同于装甲「萨姆」<b>50% / 100%</b> 攻击力的火属性伤害。</p>
+            <p class="skill__scale">Lv.1 → 10：50 / 60 / 70 / 80 / 90 / 100 / 110 / 120 / 130 / 140 %</p>
+          </article>
+          <article class="skill skill--enhanced">
+            <div class="skill__head">
+              <span class="skill__type">强化普攻 · 单攻</span>
+              <h3>火萤Ⅳ型-底火斩击</h3>
+              <ul class="skill__nums"><li>削韧 <b>15</b></li></ul>
+            </div>
+            <p class="skill__desc">回复等同于自身 <b>20%</b> 生命上限的生命值。对指定敌方单体造成等同于装甲「萨姆」<b>100% / 200%</b> 攻击力的火属性伤害。</p>
+            <p class="skill__scale">Lv.1 → 10：100 / 120 / 140 / 160 / 180 / 200 / 220 / 240 / 260 / 280 %</p>
+          </article>
+        </div>
+
+        <div class="tabs__panel" id="pn-skill" role="tabpanel" aria-labelledby="tab-skill">
+          <article class="skill">
+            <div class="skill__head">
+              <span class="skill__type">战技 · 单攻</span>
+              <h3>指令-天火轰击</h3>
+              <ul class="skill__nums"><li>战技点 <b>−1</b></li><li>削韧 <b>20</b></li></ul>
+            </div>
+            <p class="skill__desc">消耗等同于自身生命上限 <b>40%</b> 的生命值，固定恢复等同于自身 <b>50% / 60%</b> 能量上限的能量，对指定敌方单体造成等同于装甲「萨姆」<b>100% / 200%</b> 攻击力的火属性伤害。若当前生命值不足，施放时当前生命值降至 1 点。使自身下一次行动提前 <b>25%</b>。</p>
+            <p class="skill__scale">伤害 Lv.1 → 10：100 / 110 / 120 / 130 / 140 / 150 / 162.5 / 175 / 187.5 / 200 / 210 / 220 / 230 / 240 / 250 %</p>
+          </article>
+          <article class="skill skill--enhanced">
+            <div class="skill__head">
+              <span class="skill__type">强化战技 · 扩散</span>
+              <h3>火萤Ⅳ型-死星过载</h3>
+              <ul class="skill__nums"><li>削韧 <b>30</b></li></ul>
+            </div>
+            <p class="skill__desc">回复等同于自身 <b>25%</b> 生命上限的生命值。为指定敌方单体添加火属性弱点，持续 <b>2 回合</b>。对该目标造成等同于装甲「萨姆」（<b>0.2 × 击破特攻 + 100% / 200%</b>）攻击力的火属性伤害；同时对其相邻目标造成（<b>0.1 × 击破特攻 + 50% / 100%</b>）攻击力的火属性伤害。最多计算 <b>360%</b> 击破特攻。</p>
+            <p class="skill__scale">注：星魂 1 时强化战技不消耗战技点，且无视目标 15% 防御。</p>
+          </article>
+        </div>
+
+        <div class="tabs__panel" id="pn-ult" role="tabpanel" aria-labelledby="tab-ult">
+          <article class="skill skill--ult">
+            <div class="skill__head">
+              <span class="skill__type">终结技 · 强化</span>
+              <h3>火萤Ⅳ型-完全燃烧</h3>
+              <ul class="skill__nums"><li>消耗能量 <b>240</b></li></ul>
+            </div>
+            <p class="skill__desc">进入「完全燃烧」状态，自身行动提前 <b>100%</b> 并获得强化普攻与强化战技。「完全燃烧」状态下速度提高 <b>30 / 60</b> 点，且施放强化普攻、强化战技时自身弱点击破效率提高 <b>50%</b>、使敌方目标受到装甲「萨姆」造成的击破伤害提高 <b>10% / 20%</b>，持续至本次攻击结束。</p>
+            <p class="skill__desc">行动序列上出现「完全燃烧」倒计时，倒计时回合开始时解除该状态，倒计时固定拥有 <b>70 速度</b>。该状态下无法施放终结技。</p>
+          </article>
+          <article class="skill">
+            <div class="skill__head">
+              <span class="skill__type">天赋 · 防御</span>
+              <h3>茧式源火中枢</h3>
+            </div>
+            <p class="skill__desc">生命值越低受到的伤害越低，生命值 ≤ 20% 时减伤达到最大值，最多降低 <b>20% / 40%</b>。「完全燃烧」状态下减伤维持最大值，效果抵抗提高 <b>10% / 30%</b>。</p>
+            <p class="skill__desc">战斗开始时若能量不足 50% 则回复至 50%。当能量回复至上限时，解除自身所有负面效果。</p>
+          </article>
+        </div>
+
+        <div class="tabs__panel" id="pn-talent" role="tabpanel" aria-labelledby="tab-talent">
+          <div class="extra-grid">
+            <article class="extra">
+              <span class="extra__no">α</span>
+              <h3>α 模组-偏时迸发</h3>
+              <p>「完全燃烧」状态下，攻击没有火属性弱点的敌人也能削减韧性，效果等同于原技能削韧值的 <b>55%</b>。</p>
+            </article>
+            <article class="extra">
+              <span class="extra__no">β</span>
+              <h3>β 模组-自限装甲</h3>
+              <p>「完全燃烧」状态下，击破特攻 ≥ <b>200% / 360%</b> 时，攻击处于弱点击破状态下的敌方目标后，会把本次攻击的削韧值转化为 1 次 <b>35% / 50%</b> 的超击破伤害。</p>
+            </article>
+            <article class="extra">
+              <span class="extra__no">γ</span>
+              <h3>γ 模组-过载核心</h3>
+              <p>若装甲「萨姆」的攻击力高于 <b>1,800</b> 点，每超过 10 点攻击力，可使自身击破特攻提高 <b>0.8%</b>。</p>
+            </article>
+          </div>
+          <article class="skill">
+            <div class="skill__head">
+              <span class="skill__type">行迹加成 · 10 段</span>
+              <h3>属性加成</h3>
+            </div>
+            <ul class="bonus-list">
+              <li><span>击破特攻</span><b>+5.3%</b></li>
+              <li><span>效果抵抗</span><b>+4.0%</b></li>
+              <li><span>击破特攻</span><b>+5.3%</b></li>
+              <li><span>速度</span><b>+2</b></li>
+              <li><span>击破特攻</span><b>+8.0%</b></li>
+              <li><span>效果抵抗</span><b>+6.0%</b></li>
+              <li><span>击破特攻</span><b>+8.0%</b></li>
+              <li><span>速度</span><b>+3</b></li>
+              <li><span>效果抵抗</span><b>+8.0%</b></li>
+              <li><span>击破特攻</span><b>+10.7%</b></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tabs__panel" id="pn-tech" role="tabpanel" aria-labelledby="tab-tech">
+          <article class="skill">
+            <div class="skill__head">
+              <span class="skill__type">秘技</span>
+              <h3>Δ指令-焦土陨击</h3>
+              <ul class="skill__nums"><li>削韧 <b>20</b></li></ul>
+            </div>
+            <p class="skill__desc">跳跃至空中并进行自由移动，持续 <b>5 秒</b>；此时施放下落攻击可提前结束持续时间。</p>
+            <p class="skill__desc">持续时间结束后下落，立即攻击一定范围内的所有敌人。每个波次开始时为敌方全体添加火属性弱点，持续 <b>2 回合</b>，此后对敌方全体造成等同于装甲「萨姆」<b>200%</b> 攻击力的火属性伤害。</p>
+          </article>
+          <article class="skill skill--enhanced">
+            <div class="skill__head">
+              <span class="skill__type">要点</span>
+              <h3>为什么要「完全燃烧」？</h3>
+            </div>
+            <p class="skill__desc">「完全燃烧」把她的输出重心从普通倍率推向<b>击破流程</b>：战技回能 → 终结技点燃 → 强化战技植入火弱并造成超击破。</p>
+            <p class="skill__desc">因此击破特攻既是伤害系数（0.2×击破特攻），也是超击破的触发门槛（200% / 360%）。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

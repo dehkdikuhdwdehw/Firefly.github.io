@@ -1,0 +1,11 @@
+# 你的 DeepSeek 密钥就存在这里，绝对不要提交/上传
+.data/
+
+# 依赖与日志
+node_modules/
+*.log
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini

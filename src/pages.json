@@ -1,0 +1,104 @@
+[
+  {
+    "file": "index.html",
+    "page": "home",
+    "name": "首页",
+    "title": "流萤 Firefly · 萤火档案馆 | 崩坏：星穹铁道",
+    "desc": "流萤（Firefly）非官方主题资料站：档案、技能机制、星魂光锥、剧情、末光形态、图集与沉浸式对话。素材版权归米哈游所有。",
+    "scripts": [
+      "theme",
+      "main"
+    ],
+    "preload": true
+  },
+  {
+    "file": "profile.html",
+    "page": "profile",
+    "name": "档案",
+    "title": "档案 · 流萤 | 萤火档案馆",
+    "desc": "流萤的完整档案：编号 AR-26710、悬赏金、CV、白值成长、相貌衣着、失熵症、喜好与心愿、时装「春日手信」。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "skills.html",
+    "page": "skills",
+    "name": "机制",
+    "title": "技能机制 · 流萤 | 萤火档案馆",
+    "desc": "流萤技能机制：普通攻击、战技、终结技「完全燃烧」、天赋、秘技、额外能力与行迹加成的逐级倍率。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "build.html",
+    "page": "build",
+    "name": "星魂·光锥",
+    "title": "星魂 · 光锥 · 流萤 | 萤火档案馆",
+    "desc": "流萤六枚星魂与推荐光锥：梦应归于何处、在火的远处，以及击破流的搭配思路。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "story.html",
+    "page": "story",
+    "name": "故事",
+    "title": "故事 · 流萤 | 萤火档案馆",
+    "desc": "流萤的剧情线：格拉默的诞生、飞萤扑火、加入星核猎手、匹诺康尼的三次死亡与梦泡礼物。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "moguang.html",
+    "page": "moguang",
+    "name": "末光",
+    "title": "流萤 · 末光 | 萤火档案馆",
+    "desc": "流萤·末光：命途由毁灭转为终末，接过无名域的格拉默遗产。资料尚未完整，如实标注。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "gallery.html",
+    "page": "gallery",
+    "name": "图集",
+    "title": "图集 · 流萤 | 萤火档案馆",
+    "desc": "流萤官方立绘、主视觉、时装、装甲与线下活动图集，可全屏预览；另有随机流萤图。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  },
+  {
+    "file": "chat.html",
+    "page": "chat",
+    "name": "对话",
+    "title": "与流萤对话 | 萤火档案馆",
+    "desc": "两种模式：完全本地的台词模式，或经本机 server.mjs 代理到 DeepSeek 的 AI 模式，扫码登录即可开聊。",
+    "scripts": [
+      "theme",
+      "main",
+      "qrcode",
+      "chat"
+    ]
+  },
+  {
+    "file": "about.html",
+    "page": "about",
+    "name": "关于",
+    "title": "关于本站 | 萤火档案馆",
+    "desc": "资料来源、功能说明、双主题与 AI 模式的运行方式，以及版权与免责声明。",
+    "scripts": [
+      "theme",
+      "main"
+    ]
+  }
+]

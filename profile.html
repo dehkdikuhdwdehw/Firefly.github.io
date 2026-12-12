@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>档案 · 流萤 | 萤火档案馆</title>
+<meta name="description" content="流萤的完整档案：编号 AR-26710、悬赏金、CV、白值成长、相貌衣着、失熵症、喜好与心愿、时装「春日手信」。" />
+<meta name="theme-color" content="#06171b" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="档案 · 流萤 | 萤火档案馆" />
+<meta property="og:description" content="流萤的完整档案：编号 AR-26710、悬赏金、CV、白值成长、相貌衣着、失熵症、喜好与心愿、时装「春日手信」。" />
+<meta property="og:image" content="assets/opt/official2.webp" />
+<link rel="icon" href="assets/img/icon_liuhui.png?v=mxkg0h61" />
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel.woff2?v=mxkg0h61" crossorigin />
+<link rel="stylesheet" href="css/main.css?v=mxkg0h61" />
+<link rel="stylesheet" href="css/theme-light.css?v=mxkg0h61" />
+<script>
+  /* 主题预置：避免刷新时闪白/闪黑 */
+  (() => {
+    try {
+      const saved = localStorage.getItem("ff-theme");
+      const sys = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : sys;
+    } catch (_) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+</head>
+<body data-page="profile">
+
+<!-- ============ 加载画面 ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__glow"></div>
+  <div class="loader__ring"><i></i><i></i><i></i></div>
+  <div class="loader__mark">流萤</div>
+  <div class="loader__sub">FIREFLY · ARCHIVE OF EMBERS</div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ============ 全局画布：星空 + 萤火 ============ -->
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ 顶部导航 ============ -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="回到首页">
+    <img src="assets/img/icon_liuhui.png" alt="" width="34" height="34" />
+    <span class="nav__brand-txt"><b>流萤</b><i>FIREFLY</i></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="主导航">
+    <a href="profile.html" data-nav="profile">档案</a>
+    <a href="skills.html" data-nav="skills">机制</a>
+    <a href="build.html" data-nav="build">星魂·光锥</a>
+    <a href="story.html" data-nav="story">故事</a>
+    <a href="moguang.html" data-nav="moguang">末光</a>
+    <a href="gallery.html" data-nav="gallery">图集</a>
+    <a href="chat.html" data-nav="chat">对话</a>
+    <a href="about.html" data-nav="about">关于</a>
+  </nav>
+  <div class="nav__tools">
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="false" title="切换浅色主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button class="icon-btn" id="audioBtn" type="button" aria-pressed="false" title="背景音乐：使一颗心免于哀伤（点击播放）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7"/><path class="wave2" d="M18.5 6a8 8 0 0 1 0 12"/></svg>
+      <span class="icon-btn__dot"></span>
+    </button>
+    <button class="icon-btn nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" title="菜单">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- 移动端抽屉 -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__inner">
+    <p class="drawer__title">萤火档案馆</p>
+    <a href="index.html">首页 <i>HOME</i></a>
+    <a href="profile.html">档案 <i>PROFILE</i></a>
+    <a href="skills.html">技能机制 <i>COMBAT</i></a>
+    <a href="build.html">星魂 · 光锥 <i>EIDOLON</i></a>
+    <a href="story.html">故事 <i>STORY</i></a>
+    <a href="moguang.html">末光 <i>TERMINUS</i></a>
+    <a href="gallery.html">图集 <i>GALLERY</i></a>
+    <a href="chat.html">对话 <i>DIALOGUE</i></a>
+    <a href="about.html">关于 <i>ABOUT</i></a>
+  </div>
+</div>
+
+
+    <main>
+<section class="sec sec--profile" id="profile">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="sec__kicker">01 / PROFILE</p>
+      <h2 class="sec__title">档案</h2>
+      <p class="sec__lead">
+        星核猎手成员，身着机械装甲「萨姆」战斗。作为战胜虫群的兵器而诞生，
+        其生长速度异于常人，但生命非常短暂——为了找寻「生」的机会，
+        她加入星核猎手，寻找违抗命运的方式。
+      </p>
+    </header>
+
+    <div class="profile-grid">
+      <div class="profile-left">
+        <figure class="wanted reveal" data-lb-group="profile">
+          <button class="wanted__btn lb" type="button"
+                  data-lb-src="assets/opt/bk_portrait.webp" data-lb-cap="通缉令 · WANTED DEAD OR ALIVE｜悬赏金 9,723,000,000">
+            <img src="assets/opt/bk_portrait.webp" alt="流萤通缉令海报" loading="lazy" width="1200" height="675" />
+            <span class="wanted__zoom">点击放大</span>
+          </button>
+          <figcaption>「星核猎手」萨姆 · 悬赏金 9,723,000,000</figcaption>
+        </figure>
+
+        <blockquote class="aside-quote reveal">
+          <p class="aside-quote__cn">「为战而生，为生而战！」</p>
+          <p class="aside-quote__sign">短信签名 · 会找到的，属于我的梦…</p>
+          <p class="aside-quote__en">DEAD OR ALIVE — BOUNTY 9,723,000,000</p>
+        </blockquote>
+      </div>
+
+      <div class="data-card reveal">
+        <dl class="data-list">
+          <div><dt>中文名</dt><dd>流萤</dd></div>
+          <div><dt>外文名</dt><dd>Firefly<i>ホタル</i></dd></div>
+          <div><dt>全名 / 编号</dt><dd>AR-26710</dd></div>
+          <div><dt>别名</dt><dd>萨姆 · 萨缪尔 · 萤火虫女孩 · 流萤·末光</dd></div>
+          <div><dt>性别 / 体型</dt><dd>女 · 女青年</dd></div>
+          <div><dt>稀有度</dt><dd><span class="stars">5★</span> 限定</dd></div>
+          <div><dt>命途 / 属性</dt><dd>毁灭 · 火<small>（末光：终末 · 火）</small></dd></div>
+          <div><dt>阵营 / 出身</dt><dd>星核猎手 · 格拉默</dd></div>
+          <div><dt>种族</dt><dd>改造人 &amp; 装甲</dd></div>
+          <div><dt>实装</dt><dd>2024.06.19 · 版本 2.3</dd></div>
+          <div><dt>中文 CV</dt><dd>宋媛媛 <i>/ 萨姆 · 淦子齐</i></dd></div>
+          <div><dt>日文 CV</dt><dd>楠木ともり <i>/ 萨姆 · 笠間淳</i></dd></div>
+          <div><dt>韩文 CV</dt><dd>유혜지 <i>/ 장서화</i></dd></div>
+          <div><dt>英文 CV</dt><dd>Analesa Fisher <i>/ Adin Rudd</i></dd></div>
+          <div><dt>悬赏金</dt><dd class="num">9,723,000,000</dd></div>
+          <div><dt>定分枪</dt><dd class="num">23 分</dd></div>
+          <div><dt>短信签名</dt><dd>会找到的，属于我的梦…</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="stat-strip reveal">
+      <div class="stat"><b>815</b><span>生命值 <i>Lv.80</i></span></div>
+      <div class="stat"><b>523</b><span>攻击力 <i>Lv.80</i></span></div>
+      <div class="stat"><b>776</b><span>防御力 <i>Lv.80</i></span></div>
+      <div class="stat"><b>104</b><span>速度</span></div>
+      <div class="stat"><b>240</b><span>能量上限</span></div>
+    </div>
+
+    <div class="cards-3">
+      <article class="card reveal">
+        <h3>相貌衣着</h3>
+        <p>银色的头发，发尾为青绿色；虹膜由深蓝渐变至浅粉，瞳孔青绿。黑色头箍，长发披落至背。</p>
+        <p>上灰下绿的连衣裙，长袖，胸口系黄色兔子结，外披黑色披肩，两束细线垂至腿部；墨绿色长筒袜与灰色玛丽珍鞋。</p>
+        <p class="card__note">变身「萨姆」时全身赤裸，并浮现「翅脉」纹路。</p>
+      </article>
+      <article class="card reveal">
+        <h3>性格</h3>
+        <p>忠于任务，性格坚强，喜欢游历银河，寻找着生命的意义。</p>
+        <p>作为兵器诞生，生长速度异于常人而生命短暂，因此她格外珍惜当下的时光；遇到困难时懂得向他人求助，也很热心——会把自己的预算拿出来，请开拓者品尝匹诺康尼的美食。</p>
+        <p class="card__note">「流萤是为『自我』而活。」</p>
+      </article>
+      <article class="card reveal">
+        <h3>失熵症</h3>
+        <p>每位格拉默铁骑都是基因编译婴儿。共和国为不让最强兵器落入他人之手，在基因中埋下了「保险」——失熵症。</p>
+        <p>患者的物理结构会陷入不可逆的慢性解离：依旧能跑、能跳、能交谈，只是总比别人慢一点点，然后越来越慢，直到自己与整个世界的轮廓都模糊不清，分不清现实与梦境。</p>
+        <p class="card__note">现实里多数时光在冰冷的医疗仓中度过；唯有在梦中，她才可以把医生的话抛在脑后。</p>
+      </article>
+    </div>
+
+    <div class="likes">
+      <article class="like reveal">
+        <h3><span>喜好</span></h3>
+        <ul>
+          <li>最爱吃<b>橡木蛋糕卷</b>：「在匹诺康尼的日子，我每天都会吃一个蛋糕卷，从第一天到最后一天。」</li>
+          <li>去植物繁茂的郊外，用双手触碰充满生命力的世界。</li>
+          <li>筑梦边境天台上的秘密据点——离梦中的天空最近的地方。</li>
+          <li>用手账记录故事，很爱惜那本用了很久的手账本。</li>
+        </ul>
+      </article>
+      <article class="like reveal">
+        <h3><span>烦恼</span></h3>
+        <ul>
+          <li>没有做梦的机能，所需睡眠也比常人更短。</li>
+          <li>夜里在屋顶看星海，看灯火点亮又熄灭，看航船进出港湾，直到天亮。</li>
+          <li>萤火虫与蝴蝶会飞来，蜘蛛和蜚蠊也会跟着来——所以她更喜欢气候寒冷的地方，可气温一降，她又不想动了。</li>
+        </ul>
+      </article>
+      <article class="like reveal">
+        <h3><span>心愿</span></h3>
+        <ul>
+          <li>若出生在安定的星球，想去<b>学校</b>，结交志趣相投的同伴。</li>
+          <li>安安心心地进入梦乡；用零花钱买很多可爱的小玩意；当甜点品鉴师。</li>
+          <li>在回到大地之前，看一眼天空中那最为明亮的光。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="outfit reveal">
+      <div class="outfit__img lb-wrap">
+        <button class="lb" type="button" data-lb-src="assets/opt/bk_spring.webp" data-lb-cap="时装「春日手信」">
+          <img src="assets/opt/bk_spring.webp" alt="流萤时装 春日手信" loading="lazy" width="1200" height="675" />
+        </button>
+      </div>
+      <div class="outfit__txt">
+        <p class="sec__kicker">OUTFIT · 时装</p>
+        <h3>春日手信</h3>
+        <p class="price">售价 1680 古老梦华 <small>（上线 42 天内享 8 折）</small></p>
+        <p>白色的长袖水手服与灰底金格的半身裙，领子为灰色，袖子印着樱花标志，胸前系一个绿色蝴蝶结；下身是白色长筒袜与黑色乐福鞋，袜口亦印有樱花。</p>
+        <blockquote>少女曾有这样的幻想——树隙间洒下斑驳光影，纽扣映着温和的金色。轻风拂动裙摆，她沐浴在早间的暖阳。或许是那街边橱窗内漫出的香气，引得她不禁回头驻足，莞尔一笑。也许在未来的某一个清晨，幻想将成为美梦，与她再度相逢。</blockquote>
+      </div>
+    </div>
+
+    <details class="table-fold reveal">
+      <summary>属性成长表 · Lv.1 → Lv.80</summary>
+      <div class="table-scroll">
+        <table class="stat-table">
+          <thead>
+            <tr><th rowspan="2">等级</th><th colspan="2">生命值</th><th colspan="2">攻击力</th><th colspan="2">防御力</th></tr>
+            <tr><th>突破前</th><th>突破后</th><th>突破前</th><th>突破后</th><th>突破前</th><th>突破后</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>111</td><td>—</td><td>71</td><td>—</td><td>105</td><td>—</td></tr>
+            <tr><td>20</td><td>216</td><td>261</td><td>139</td><td>167</td><td>205</td><td>248</td></tr>
+            <tr><td>30</td><td>316</td><td>360</td><td>203</td><td>231</td><td>300</td><td>343</td></tr>
+            <tr><td>40</td><td>416</td><td>460</td><td>267</td><td>295</td><td>396</td><td>438</td></tr>
+            <tr><td>50</td><td>516</td><td>560</td><td>331</td><td>359</td><td>491</td><td>533</td></tr>
+            <tr><td>60</td><td>615</td><td>660</td><td>395</td><td>424</td><td>586</td><td>628</td></tr>
+            <tr><td>70</td><td>715</td><td>760</td><td>459</td><td>488</td><td>681</td><td>723</td></tr>
+            <tr><td>80</td><td>815</td><td>—</td><td>523</td><td>—</td><td>776</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">速度 104 ｜ 能量上限 240 ｜ 晋阶材料：忿火之心 · 忆域系列 ｜ 行迹：毁灭之蕾系列 ｜ 周本：同愿的遗音</p>
+    </details>
+  </div>
+</section>
+</main>
+<nav class="page-nav" aria-label="翻页">
+  <div class="wrap page-nav__inner">
+    <span class="page-nav__link page-nav__link--empty"></span>
+    <a class="page-nav__link page-nav__link--next" href="skills.html"><span>下一篇 →</span><b>机制</b></a>
+  </div>
+</nav>
+
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <img src="assets/img/icon_liuhui.png" alt="" width="40" height="40" />
+      <p><b>流萤 · 萤火档案馆</b><span>Trailblazer will always love Firefly</span></p>
+    </div>
+    <nav class="foot__links">
+      <a href="index.html">首页</a><a href="profile.html">档案</a><a href="skills.html">机制</a><a href="build.html">星魂</a>
+      <a href="story.html">故事</a><a href="moguang.html">末光</a><a href="gallery.html">图集</a><a href="chat.html">对话</a>
+    </nav>
+    <p class="foot__legal">非官方网站 · 素材版权归 miHoYo 所有 · 交互形式参考 likefirefly.com</p>
+  </div>
+</footer>
+
+<!-- 返回顶部 -->
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<!-- 灯箱 -->
+<div class="lbx" id="lbx" aria-hidden="true" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lbx__close" id="lbxClose" type="button" aria-label="关闭">✕</button>
+  <button class="lbx__nav lbx__nav--prev" id="lbxPrev" type="button" aria-label="上一张">‹</button>
+  <figure class="lbx__fig">
+    <img id="lbxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    <figcaption id="lbxCap"></figcaption>
+  </figure>
+  <button class="lbx__nav lbx__nav--next" id="lbxNext" type="button" aria-label="下一张">›</button>
+</div>
+
+<script src="js/theme.js?v=mxkg0h61" defer></script>
+<script src="js/main.js?v=mxkg0h61" defer></script>
+</body>
+</html>

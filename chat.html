@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>与流萤对话 | 萤火档案馆</title>
+<meta name="description" content="两种模式：完全本地的台词模式，或经本机 server.mjs 代理到 DeepSeek 的 AI 模式，扫码登录即可开聊。" />
+<meta name="theme-color" content="#06171b" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="与流萤对话 | 萤火档案馆" />
+<meta property="og:description" content="两种模式：完全本地的台词模式，或经本机 server.mjs 代理到 DeepSeek 的 AI 模式，扫码登录即可开聊。" />
+<meta property="og:image" content="assets/opt/official2.webp" />
+<link rel="icon" href="assets/img/icon_liuhui.png?v=mxkg0h61" />
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel.woff2?v=mxkg0h61" crossorigin />
+<link rel="stylesheet" href="css/main.css?v=mxkg0h61" />
+<link rel="stylesheet" href="css/theme-light.css?v=mxkg0h61" />
+<script>
+  /* 主题预置：避免刷新时闪白/闪黑 */
+  (() => {
+    try {
+      const saved = localStorage.getItem("ff-theme");
+      const sys = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : sys;
+    } catch (_) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+</head>
+<body data-page="chat">
+
+<!-- ============ 加载画面 ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__glow"></div>
+  <div class="loader__ring"><i></i><i></i><i></i></div>
+  <div class="loader__mark">流萤</div>
+  <div class="loader__sub">FIREFLY · ARCHIVE OF EMBERS</div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ============ 全局画布：星空 + 萤火 ============ -->
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ 顶部导航 ============ -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="回到首页">
+    <img src="assets/img/icon_liuhui.png" alt="" width="34" height="34" />
+    <span class="nav__brand-txt"><b>流萤</b><i>FIREFLY</i></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="主导航">
+    <a href="profile.html" data-nav="profile">档案</a>
+    <a href="skills.html" data-nav="skills">机制</a>
+    <a href="build.html" data-nav="build">星魂·光锥</a>
+    <a href="story.html" data-nav="story">故事</a>
+    <a href="moguang.html" data-nav="moguang">末光</a>
+    <a href="gallery.html" data-nav="gallery">图集</a>
+    <a href="chat.html" data-nav="chat">对话</a>
+    <a href="about.html" data-nav="about">关于</a>
+  </nav>
+  <div class="nav__tools">
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="false" title="切换浅色主题">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button class="icon-btn" id="audioBtn" type="button" aria-pressed="false" title="背景音乐：使一颗心免于哀伤（点击播放）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7"/><path class="wave2" d="M18.5 6a8 8 0 0 1 0 12"/></svg>
+      <span class="icon-btn__dot"></span>
+    </button>
+    <button class="icon-btn nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" title="菜单">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- 移动端抽屉 -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__inner">
+    <p class="drawer__title">萤火档案馆</p>
+    <a href="index.html">首页 <i>HOME</i></a>
+    <a href="profile.html">档案 <i>PROFILE</i></a>
+    <a href="skills.html">技能机制 <i>COMBAT</i></a>
+    <a href="build.html">星魂 · 光锥 <i>EIDOLON</i></a>
+    <a href="story.html">故事 <i>STORY</i></a>
+    <a href="moguang.html">末光 <i>TERMINUS</i></a>
+    <a href="gallery.html">图集 <i>GALLERY</i></a>
+    <a href="chat.html">对话 <i>DIALOGUE</i></a>
+    <a href="about.html">关于 <i>ABOUT</i></a>
+  </div>
+</div>
+
+
+    <main>
+<section class="sec sec--chat" id="chat">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="sec__kicker">07 / DIALOGUE</p>
+      <h2 class="sec__title">与流萤对话</h2>
+      <p class="sec__lead">
+        两种模式随意切换：<b>台词模式</b>完全在本地运行，不联网、秒回；
+        <b>AI 模式</b>经本机 <code>server.mjs</code> 代理到你自己的 DeepSeek 账号，可以真的聊下去。
+        Key 由你在手机上扫码后填入，只加密保存在运行服务的那台电脑上，网页里看不到。
+      </p>
+    </header>
+
+    <div class="chat reveal">
+      <div class="chat__side">
+        <div class="chat__avatar">
+          <img src="assets/img/icon_liuhui.png" alt="" width="96" height="96" />
+          <span class="chat__status"><i></i>在线</span>
+        </div>
+        <p class="chat__name">流萤</p>
+        <p class="chat__role">星核猎手 · 火萤Ⅳ型</p>
+        <ul class="chat__quick" id="quickChips">
+          <li><button type="button">你是谁？</button></li>
+          <li><button type="button">关于萨姆</button></li>
+          <li><button type="button">失熵症是什么？</button></li>
+          <li><button type="button">你喜欢什么？</button></li>
+          <li><button type="button">你的愿望</button></li>
+          <li><button type="button">讲个「末光」的事</button></li>
+          <li><button type="button">说一句台词</button></li>
+        </ul>
+      </div>
+
+      <div class="chat__main">
+        <div class="chat__bar">
+          <div class="chat__modes" role="group" aria-label="对话模式">
+            <button class="mode-btn is-active" type="button" data-mode="local" aria-pressed="true">台词模式</button>
+            <button class="mode-btn" type="button" data-mode="ai" aria-pressed="false" id="modeAi">AI 模式</button>
+          </div>
+          <span class="chat__badge" id="chatBadge">本地台词引擎</span>
+        </div>
+
+        <div class="chat__log" id="chatLog" aria-live="polite"></div>
+
+        <div class="chat__login" id="chatLogin" hidden>
+          <div class="login__qrwrap">
+            <div class="login__qr" id="qrBox" role="img" aria-label="登录二维码"></div>
+            <p class="login__hint" id="loginHint">用手机扫一扫</p>
+          </div>
+          <div class="login__body">
+            <h3 id="loginTitle">扫码登录 DeepSeek</h3>
+            <p>在手机上填入 API Key；校验通过后这边会自动登录。Key 只加密保存在运行 <code>server.mjs</code> 的电脑上，不会写进网页。</p>
+            <p class="login__status" id="loginStatus">正在生成二维码…</p>
+            <div class="login__actions">
+              <button class="btn btn--ghost btn--mini" type="button" id="loginRefresh">刷新二维码</button>
+              <button class="btn btn--ghost btn--mini" type="button" id="loginEnv" hidden>用本机环境变量里的 Key</button>
+              <button class="btn btn--ghost btn--mini" type="button" id="loginOut" hidden>退出登录</button>
+            </div>
+            <p class="login__note" id="loginNote"></p>
+          </div>
+        </div>
+
+        <form class="chat__input" id="chatForm" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="对她说点什么…（Enter 发送）" aria-label="输入消息" maxlength="300" />
+          <button class="btn btn--primary" type="submit"><span>发送</span></button>
+        </form>
+        <p class="chat__note" id="chatNote">台词模式 · 完全本地 · 内容取自官方语音与人物设定</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="page-nav" aria-label="翻页">
+  <div class="wrap page-nav__inner">
+    <a class="page-nav__link page-nav__link--prev" href="gallery.html"><span>← 上一篇</span><b>图集</b></a>
+    <a class="page-nav__link page-nav__link--next" href="about.html"><span>下一篇 →</span><b>关于</b></a>
+  </div>
+</nav>
+
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <img src="assets/img/icon_liuhui.png" alt="" width="40" height="40" />
+      <p><b>流萤 · 萤火档案馆</b><span>Trailblazer will always love Firefly</span></p>
+    </div>
+    <nav class="foot__links">
+      <a href="index.html">首页</a><a href="profile.html">档案</a><a href="skills.html">机制</a><a href="build.html">星魂</a>
+      <a href="story.html">故事</a><a href="moguang.html">末光</a><a href="gallery.html">图集</a><a href="chat.html">对话</a>
+    </nav>
+    <p class="foot__legal">非官方网站 · 素材版权归 miHoYo 所有 · 交互形式参考 likefirefly.com</p>
+  </div>
+</footer>
+
+<!-- 返回顶部 -->
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<!-- 灯箱 -->
+<div class="lbx" id="lbx" aria-hidden="true" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lbx__close" id="lbxClose" type="button" aria-label="关闭">✕</button>
+  <button class="lbx__nav lbx__nav--prev" id="lbxPrev" type="button" aria-label="上一张">‹</button>
+  <figure class="lbx__fig">
+    <img id="lbxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    <figcaption id="lbxCap"></figcaption>
+  </figure>
+  <button class="lbx__nav lbx__nav--next" id="lbxNext" type="button" aria-label="下一张">›</button>
+</div>
+
+<script src="js/theme.js?v=mxkg0h61" defer></script>
+<script src="js/main.js?v=mxkg0h61" defer></script>
+<script src="js/qrcode.js?v=mxkg0h61" defer></script>
+<script src="js/chat.js?v=mxkg0h61" defer></script>
+</body>
+</html>

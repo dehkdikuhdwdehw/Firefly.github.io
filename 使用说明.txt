@@ -1,0 +1,53 @@
+流萤 · 萤火档案馆 —— 完整版（本地）
+================================================
+
+■ 怎么打开
+
+  1) 双击「启动.bat」
+     会弹出一个黑窗口，浏览器自动打开 http://127.0.0.1:8181/
+     关掉黑窗口 = 停止服务
+
+  2) 只想看页面、不要 AI 对话？
+     直接双击 index.html 就行（走 file://，全部资料/图集/双主题/背景音乐都在，
+     只有 AI 模式会提示"需要本机服务"）
+
+■ AI 对话（可选）
+
+  · 需要 Node.js：https://nodejs.org/zh-CN （LTS 版，一路下一步即可）
+  · 启动后进「对话」页 → 点「AI 模式」→ 手机扫二维码 → 填自己的 DeepSeek API Key
+  · Key 会 AES 加密存到本文件夹的 .data\ 里，网页和浏览器里都不会出现
+  · 手机要和电脑连同一个 Wi-Fi（服务会监听局域网，方便扫码）
+  · 不想对局域网开放：命令行里执行 node server.mjs --local 后重新打开
+  · 点对话页的「退出登录」可清除已保存的 Key
+
+  !!  .data\ 文件夹里是你的密钥，不要上传到 GitHub、也不要发给别人
+      （下面的 .gitignore 已经帮你排除了）
+
+■ 想改东西
+
+  · 换背景音乐：替换 assets\audio\firefly-bgm.mp3（同名即可）
+  · 改页面文字：改 src\pages\*.html
+  · 改导航/页脚等公共部分：改 src\shell.html
+  · 改完重新生成页面：
+        node tools\build.mjs
+    （需要 Node；不重新生成的话，直接改根目录的 .html 也能生效，但下次构建会被覆盖）
+
+■ 目录说明
+
+  index.html / profile.html / skills.html / build.html /
+  story.html / moguang.html / gallery.html / chat.html / about.html
+                      9 个页面
+  assets\opt\*.webp   官方立绘、时装、光锥等图片
+  assets\audio\       背景音乐
+  assets\img\         图标
+  css\ js\            样式与脚本
+  src\                页面源文件（构建用）
+  tools\build.mjs     构建脚本
+  server.mjs          本机服务（静态托管 + 扫码登录 + DeepSeek 代理）
+  screenshots\        效果预览图
+  README.md           更详细的技术说明
+
+■ 版权
+
+  非官方粉丝站点，与米哈游无任何关联。
+  《崩坏：星穹铁道》角色、立绘、音乐等版权归米哈游所有，本站仅作非商业的同人展示。
