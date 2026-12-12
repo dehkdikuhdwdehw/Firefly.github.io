@@ -5,8 +5,8 @@
       <h2 class="sec__title">与流萤对话</h2>
       <p class="sec__lead">
         两种模式随意切换：<b>台词模式</b>完全在本地运行，不联网、秒回；
-        <b>AI 模式</b>经本机 <code>server.mjs</code> 代理到你自己的 DeepSeek 账号，可以真的聊下去。
-        Key 由你在手机上扫码后填入，只加密保存在运行服务的那台电脑上，网页里看不到。
+        <b>AI 模式</b>则用你自己的 DeepSeek 账号真的聊下去——本地运行时可扫码登录（Key 存在服务端），
+        在线版则直接填入自己的 Key（只存在你的浏览器里，请求由浏览器直连 DeepSeek）。
       </p>
     </header>
 
@@ -41,20 +41,47 @@
         <div class="chat__log" id="chatLog" aria-live="polite"></div>
 
         <div class="chat__login" id="chatLogin" hidden>
-          <div class="login__qrwrap">
+          <div class="login__qrwrap" id="loginQrWrap">
             <div class="login__qr" id="qrBox" role="img" aria-label="登录二维码"></div>
             <p class="login__hint" id="loginHint">用手机扫一扫</p>
           </div>
           <div class="login__body">
             <h3 id="loginTitle">扫码登录 DeepSeek</h3>
-            <p>在手机上填入 API Key；校验通过后这边会自动登录。Key 只加密保存在运行 <code>server.mjs</code> 的电脑上，不会写进网页。</p>
             <p class="login__status" id="loginStatus">正在生成二维码…</p>
-            <div class="login__actions">
-              <button class="btn btn--ghost btn--mini" type="button" id="loginRefresh">刷新二维码</button>
-              <button class="btn btn--ghost btn--mini" type="button" id="loginEnv" hidden>用本机环境变量里的 Key</button>
-              <button class="btn btn--ghost btn--mini" type="button" id="loginOut" hidden>退出登录</button>
+
+            <!-- 本机服务：扫码登录 -->
+            <div id="loginServerBlock">
+              <p>在手机上填入 API Key；校验通过后这边会自动登录。Key 只加密保存在运行 <code>server.mjs</code> 的电脑上，不会写进网页。</p>
+              <div class="login__actions">
+                <button class="btn btn--ghost btn--mini" type="button" id="loginRefresh">刷新二维码</button>
+                <button class="btn btn--ghost btn--mini" type="button" id="loginEnv" hidden>用本机环境变量里的 Key</button>
+                <button class="btn btn--ghost btn--mini" type="button" id="loginOut" hidden>退出登录</button>
+              </div>
+              <p class="login__note" id="loginNote"></p>
             </div>
-            <p class="login__note" id="loginNote"></p>
+
+            <!-- 在线版：自带 Key 直连 -->
+            <div id="loginByok" class="byok" hidden>
+              <p>在线版没有服务器，所以 Key <b>只保存在你自己的浏览器</b>里，对话请求由浏览器直接发往
+                <code>api.deepseek.com</code>，不经过本站。</p>
+              <div class="byok__row">
+                <input id="byokKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"
+                       aria-label="DeepSeek API Key" />
+                <button class="byok__reveal" type="button" id="byokReveal" aria-pressed="false" aria-label="显示或隐藏 Key">👁</button>
+              </div>
+              <label class="byok__remember">
+                <input type="checkbox" id="byokRemember" />
+                在这台设备记住（默认只保留到关闭标签页）
+              </label>
+              <p class="byok__err" id="byokError"></p>
+              <div class="login__actions">
+                <button class="btn btn--primary btn--mini" type="button" id="byokConnect">连接</button>
+              </div>
+              <p class="byok__help">
+                还没有 Key？去 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">platform.deepseek.com</a>
+                创建一个（约 ¥1 起充，按量计费）。不想填 Key，也可以在本地运行 <code>server.mjs</code> 用扫码登录。
+              </p>
+            </div>
           </div>
         </div>
 

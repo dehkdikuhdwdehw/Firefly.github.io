@@ -83,12 +83,7 @@
     "name": "对话",
     "title": "与流萤对话 | 萤火档案馆",
     "desc": "两种模式：完全本地的台词模式，或经本机 server.mjs 代理到 DeepSeek 的 AI 模式，扫码登录即可开聊。",
-    "scripts": [
-      "theme",
-      "main",
-      "qrcode",
-      "chat"
-    ]
+    "scripts": ["theme", "main", "qrcode", "persona", "chat"]
   },
   {
     "file": "about.html",

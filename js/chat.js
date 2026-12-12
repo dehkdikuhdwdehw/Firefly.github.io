@@ -253,15 +253,47 @@
   }
 
   /* ================================================================ AI 状态 */
+  /* 两种接法：
+       server —— 本机 server.mjs 代理，Key 只在服务端
+       byok   —— 在线版自带 Key，浏览器直连 api.deepseek.com（DeepSeek 支持跨域） */
+  const API_BASE = (() => {
+    try { return (localStorage.getItem("ff-api-base") || "https://api.deepseek.com").replace(/\/+$/, ""); }
+    catch (_) { return "https://api.deepseek.com"; }
+  })();
+
   const AI = {
-    available: false,      // 服务端在不在
-    authed: false,         // 有没有登录
+    available: false,      // 本机服务在不在
+    authed: false,         // 服务端登录态
+    byok: false,           // 自带 Key 模式
+    key: "",
     model: "",
     hasEnvKey: false,
     history: [],           // [{role, content}]
     streaming: false,
     abort: null,
   };
+
+  const KEY_SESSION = "ff-key-s";
+  const KEY_LOCAL = "ff-key-l";
+
+  function readStoredKey() {
+    try {
+      const k = sessionStorage.getItem(KEY_SESSION) || localStorage.getItem(KEY_LOCAL) || "";
+      return /^sk-[A-Za-z0-9_\-]{10,}$/.test(k) ? k : "";
+    } catch (_) { return ""; }
+  }
+  function saveKey(key, remember) {
+    try {
+      sessionStorage.setItem(KEY_SESSION, key);
+      if (remember) localStorage.setItem(KEY_LOCAL, key);
+      else localStorage.removeItem(KEY_LOCAL);
+    } catch (_) {}
+  }
+  function clearKey() {
+    try { sessionStorage.removeItem(KEY_SESSION); localStorage.removeItem(KEY_LOCAL); } catch (_) {}
+    AI.key = "";
+    AI.byok = false;
+  }
 
   const els = {
     modeBtns: Array.from(document.querySelectorAll(".mode-btn")),
@@ -275,6 +307,15 @@
     out: $("#loginOut"),
     note: $("#loginNote"),
     chatNote: $("#chatNote"),
+    title: $("#loginTitle"),
+    qrWrap: $("#loginQrWrap"),
+    serverBlock: $("#loginServerBlock"),
+    byokBlock: $("#loginByok"),
+    keyInput: $("#byokKey"),
+    keyRemember: $("#byokRemember"),
+    keyConnect: $("#byokConnect"),
+    keyReveal: $("#byokReveal"),
+    keyErr: $("#byokError"),
   };
 
   let mode = "local";
@@ -293,7 +334,9 @@
     form.classList.toggle("is-ai", next === "ai");
     updateBadge();
     if (next === "ai") {
-      els.chatNote.textContent = "AI 模式 · 由本机 server.mjs 代理到 DeepSeek · Key 只存在服务端";
+      els.chatNote.textContent = AI.byok
+        ? "AI 模式 · 自带 Key · 请求直接从你的浏览器发往 api.deepseek.com"
+        : "AI 模式 · 本机 server.mjs 代理到 DeepSeek · Key 只存在服务端";
       input.placeholder = "试试问她：今天有点累，能陪我说说话吗";
       ensureLogin(true);
     } else {
@@ -308,6 +351,9 @@
     if (mode === "local") {
       els.badge.textContent = "本地台词引擎";
       els.badge.dataset.tone = "local";
+    } else if (AI.byok) {
+      els.badge.textContent = "DeepSeek · 自带 Key";
+      els.badge.dataset.tone = "ai";
     } else if (!AI.available) {
       els.badge.textContent = "AI 不可用";
       els.badge.dataset.tone = "warn";
@@ -341,23 +387,36 @@
       AI.authed = false;
     }
     AI.fileMode = fileMode;
+    // 没有本机服务时，看有没有存过 BYOK Key
+    if (!AI.available) {
+      const stored = readStoredKey();
+      AI.byok = Boolean(stored);
+      AI.key = stored;
+    }
     if (els.modeBtns[1]) {
-      // 不要 disabled：离线时也要能点开，由面板说明为什么不可用
-      els.modeBtns[1].classList.toggle("is-offline", !AI.available);
-      els.modeBtns[1].setAttribute("aria-disabled", String(!AI.available));
+      const usable = AI.available || AI.byok;
+      // 不要 disabled：随时可点开，由面板说明怎么连
+      els.modeBtns[1].classList.toggle("is-offline", false);
+      els.modeBtns[1].setAttribute("aria-disabled", "false");
       els.modeBtns[1].title = AI.available
-        ? "使用你的 DeepSeek 账号聊天"
-        : "AI 模式需要本机服务：node server.mjs";
+        ? "使用本机服务里的 DeepSeek 账号"
+        : (AI.byok ? "已填入自带 Key，点此进入 AI 模式" : "填入你自己的 DeepSeek API Key 即可使用");
+      if (!usable && mode === "ai") { /* 面板会给出引导 */ }
     }
     updateBadge();
     return AI;
   }
 
-  /* ================================================================ 扫码登录 */
+  /* ================================================================ 登录面板 */
   function showLogin(scrollIntoView = false) {
     if (!els.login) return;
     els.login.hidden = false;
     els.login.classList.add("is-open");
+    const useServer = AI.available;
+    // 两块内容互斥显示：本机服务（扫码）/ 在线（自带 Key）
+    if (els.serverBlock) els.serverBlock.hidden = !useServer;
+    if (els.qrWrap) els.qrWrap.hidden = !useServer;
+    if (els.byokBlock) els.byokBlock.hidden = useServer;
     els.out.hidden = !AI.authed;
     els.env.hidden = !AI.hasEnvKey || AI.authed;
     if (scrollIntoView) {
@@ -382,36 +441,39 @@
 
   async function ensureLogin(fromClick = false) {
     const st = await refreshStatus();
-    const title = $("#loginTitle");
-    if (!st.available) {
-      showLogin(fromClick);
-      if (els.qr) {
-        els.qr.classList.add("is-empty");
-        els.qr.dataset.token = "";
-        els.qr.innerHTML = "<span>未连接</span>";
-      }
-      if (title) title.textContent = "AI 模式需要本机服务";
-      els.hint.textContent = "扫码不可用";
-      els.status.textContent = st.fileMode
-        ? "当前是以「本地文件」直接打开的（file://），浏览器访问不到本机接口。请先运行 node server.mjs，再访问它给出的地址（如 http://127.0.0.1:8181/chat.html）。"
-        : "没有连上本机服务（/api/status 不可用）。请确认已经运行 node server.mjs，并通过它打印的地址打开本站。";
-      els.status.dataset.tone = "warn";
+
+    // ① 有本机服务：走原来的扫码流程
+    if (st.available) {
+      if (els.title) els.title.textContent = "扫码登录 DeepSeek";
       els.refresh.hidden = false;
-      els.refresh.textContent = "重新检测";
-      els.env.hidden = true;
-      els.out.hidden = true;
+      els.refresh.textContent = "刷新二维码";
+      if (st.authed) { hideLogin(); if (!greeted) greet(); return; }
+      showLogin(fromClick);
+      startPairing();
       return;
     }
-    if (title) title.textContent = "扫码登录 DeepSeek";
-    els.refresh.hidden = false;
-    els.refresh.textContent = "刷新二维码";
-    if (st.authed) {
+
+    // ② 没服务但有自带 Key：直接可用
+    if (st.byok) {
       hideLogin();
+      els.chatNote.textContent = "AI 模式 · 自带 Key · 请求直接从你的浏览器发往 api.deepseek.com";
+      updateBadge();
       if (!greeted) greet();
       return;
     }
+
+    // ③ 都没有：展示「在线模式：填自己的 Key」
     showLogin(fromClick);
-    startPairing();
+    if (els.title) els.title.textContent = "在线模式 · 填入你自己的 DeepSeek API Key";
+    if (els.status) {
+      els.status.textContent = "Key 只保存在你自己的浏览器里，请求直接从浏览器发往 api.deepseek.com，不经过本站任何服务器。";
+      els.status.dataset.tone = "";
+    }
+    if (els.keyErr) els.keyErr.textContent = "";
+    if (els.keyInput && !els.keyInput.value && st.fileMode) {
+      els.keyErr.textContent = "（提示：当前是 file:// 方式打开的，在线模式建议用线上地址 https://dehkdikuhdwdehw.github.io/Firefly.github.io/chat.html）";
+      els.keyErr.dataset.tone = "warn";
+    }
   }
 
   async function startPairing() {
@@ -512,6 +574,7 @@
     } catch (_) {}
     AI.authed = false;
     AI.history = [];
+    clearKey();
     updateBadge();
     startPairing();
     showLogin();
@@ -534,16 +597,34 @@
     let failed = null;
 
     try {
-      const res = await fetch("api/chat", {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "text/event-stream" },
-        body: JSON.stringify({ messages: AI.history }),
-        signal: ctrl.signal,
-      });
+      // 两种传输：自带 Key 直连 DeepSeek，或经本机代理
+      const res = AI.byok
+        ? await fetch(API_BASE + "/chat/completions", {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              authorization: "Bearer " + AI.key,
+            },
+            body: JSON.stringify({
+              model: "deepseek-chat",
+              stream: true,
+              temperature: 1.0,
+              max_tokens: 800,
+              messages: [{ role: "system", content: window.FF_PERSONA || "" }, ...AI.history],
+            }),
+            signal: ctrl.signal,
+          })
+        : await fetch("api/chat", {
+            method: "POST",
+            headers: { "content-type": "application/json", accept: "text/event-stream" },
+            body: JSON.stringify({ messages: AI.history }),
+            signal: ctrl.signal,
+          });
 
       if (!res.ok) {
         const d = await res.json().catch(() => ({}));
-        throw new Error(d.error || "HTTP " + res.status);
+        const detail = (d && d.error && (d.error.message || d.error)) || d.error || "";
+        throw new Error((detail ? detail + " " : "") || "HTTP " + res.status);
       }
 
       const reader = res.body.getReader();
@@ -560,22 +641,22 @@
           const t = line.trim();
           if (!t || t.startsWith(":") || !t.startsWith("data:")) continue;
           const payload = t.slice(5).trim();
-          if (payload === "[DONE]") continue;
-          try {
-            const j = JSON.parse(payload);
-            if (j.t) {
-              if (!target) {
-                think.remove();
-                target = bubble("", false);
-                target.classList.add("is-streaming");
-              }
-              acc += j.t;
-              target.textContent = acc;
-              scrollLog();
+          if (!payload || payload === "[DONE]") continue;
+          let j;
+          try { j = JSON.parse(payload); } catch (_) { continue; }
+          if (j.error) throw new Error(j.error.message || j.error);
+          // 本机代理是 {t}，DeepSeek 原生是 choices[0].delta.content
+          const piece = j.t ||
+            (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || "";
+          if (piece) {
+            if (!target) {
+              think.remove();
+              target = bubble("", false);
+              target.classList.add("is-streaming");
             }
-            if (j.error) throw new Error(j.error);
-          } catch (e) {
-            if (e && e.message && !/JSON/i.test(e.message)) throw e;
+            acc += piece;
+            target.textContent = acc;
+            scrollLog();
           }
         }
       }
@@ -599,7 +680,20 @@
         const it = match(text);
         replyLocal(it ? pick(it.a, it.k[0]) : pick(FALLBACK, "fallback"));
       }
-      if (/401|登录/.test(msg)) { AI.authed = false; updateBadge(); showLogin(); startPairing(); }
+      if (/401|invalid|api key|登录/i.test(msg)) {
+        if (AI.byok) {
+          clearKey();
+          els.keyErr.textContent = "Key 无效或已过期，请重新填写。";
+          els.keyErr.dataset.tone = "warn";
+          updateBadge();
+          showLogin(true);
+        } else {
+          AI.authed = false;
+          updateBadge();
+          showLogin();
+          startPairing();
+        }
+      }
       return;
     }
 
@@ -610,12 +704,68 @@
     }
   }
 
+  /* ================================================================ 自带 Key（在线模式） */
+  function byokError(msg, tone) {
+    if (!els.keyErr) return;
+    els.keyErr.textContent = msg || "";
+    els.keyErr.dataset.tone = tone || "";
+  }
+
+  async function verifyKey(key) {
+    try {
+      const r = await fetch(API_BASE + "/models", { headers: { authorization: "Bearer " + key } });
+      if (r.ok) return { ok: true };
+      if (r.status === 401) return { ok: false, message: "Key 无效或已过期" };
+      if (r.status === 429) return { ok: true, message: "额度紧张，但 Key 可用" };
+      return { ok: false, message: "校验失败（HTTP " + r.status + "）" };
+    } catch (err) {
+      return { ok: false, message: "连不上 DeepSeek：" + (err.message || err) };
+    }
+  }
+
+  async function connectByok() {
+    const key = (els.keyInput.value || "").trim();
+    if (!/^sk-[A-Za-z0-9_\-]{10,}$/.test(key)) {
+      byokError("Key 格式不对，应以 sk- 开头", "warn");
+      els.keyInput.focus();
+      return;
+    }
+    byokError("");
+    const label = els.keyConnect.textContent;
+    els.keyConnect.disabled = true;
+    els.keyConnect.textContent = "验证中…";
+    const r = await verifyKey(key);
+    els.keyConnect.disabled = false;
+    els.keyConnect.textContent = label || "连接";
+    if (!r.ok) { byokError(r.message, "warn"); return; }
+
+    saveKey(key, Boolean(els.keyRemember && els.keyRemember.checked));
+    AI.key = key;
+    AI.byok = true;
+    hideLogin();
+    updateBadge();
+    els.chatNote.textContent = "AI 模式 · 自带 Key · 请求直接从你的浏览器发往 api.deepseek.com";
+    notice("已连接 DeepSeek（自带 Key，只保存在本浏览器）。");
+    if (!greeted) greet();
+  }
+
+  els.keyConnect && els.keyConnect.addEventListener("click", connectByok);
+  els.keyInput && els.keyInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); connectByok(); }
+  });
+  els.keyReveal && els.keyReveal.addEventListener("click", () => {
+    const on = els.keyInput.type === "text";
+    els.keyInput.type = on ? "password" : "text";
+    els.keyReveal.setAttribute("aria-pressed", String(!on));
+  });
+
   /* ================================================================ 发送 */
   function send(text) {
     const clean = String(text || "").trim();
     if (!clean || busy) return;
     if (mode === "ai") {
-      if (!AI.authed) { ensureLogin(); return; }
+      if (AI.byok) { sendAI(clean); return; }
+      if (!AI.authed) { ensureLogin(true); return; }
       sendAI(clean);
     } else {
       bubble(clean, true);

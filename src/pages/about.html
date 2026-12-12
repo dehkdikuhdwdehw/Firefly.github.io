@@ -28,7 +28,7 @@
           <li>开场加载动画、滚动进度条、导航高亮</li>
           <li>横向滑动轮播（可拖拽）、全屏图片预览</li>
           <li>随机流萤图（调用 likefirefly 图片接口）</li>
-          <li>对话双引擎：本地台词模式 + DeepSeek AI 模式（扫码登录、流式输出）</li>
+          <li>对话双引擎：本地台词模式 + DeepSeek AI 模式（在线自带 Key / 本地扫码登录，均为流式输出）</li>
           <li>AI 模式下 Key 由服务端加密保管，前端只拿 HttpOnly 会话 Cookie</li>
           <li>背景音乐《使一颗心免于哀伤》伴奏，可开关、跨页面续播；文件缺失时回退到合成环境音</li>
           <li>响应式布局：桌面 / 平板 / 手机</li>
@@ -37,9 +37,9 @@
 
       <article class="about-card reveal">
         <h3>怎么开启 AI 模式</h3>
-        <p>在项目目录运行 <code>node server.mjs</code>，打开网页 → 对话区切到「AI 模式」→ 用手机扫二维码 → 填入你自己的 DeepSeek API Key。</p>
-        <p>Key 会加密存放在本机 <code>.data/</code> 目录，网页和浏览器存储里都不会出现；点「退出登录」可随时清除。</p>
-        <p>直接双击 <code>index.html</code> 或用任意静态服务器打开也能看全站，只是 AI 模式会自动隐藏，对话退回本地台词模式。</p>
+        <p><b>在线版（推荐）</b>：对话页切到「AI 模式」→ 直接填入你自己的 DeepSeek API Key → 连接即可。Key 只存在你自己的浏览器里（默认关闭标签页即失效），请求由浏览器直接发往 <code>api.deepseek.com</code>，不经过本站服务器。</p>
+        <p><b>本地版</b>：运行 <code>node server.mjs</code>，用手机扫二维码填入 Key；Key 加密存放在本机 <code>.data/</code>，浏览器里拿不到。适合不想在浏览器里留 Key 的情况。</p>
+        <p>两种方式都是「谁的 Key 谁付费用」，本站不承担调用成本。台词模式永远可用、不联网。</p>
       </article>
 
       <article class="about-card reveal">

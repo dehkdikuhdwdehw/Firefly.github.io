@@ -1,6 +1,3 @@
-﻿> **线上地址（GitHub Pages）**：https://dehkdikuhdwdehw.github.io/Firefly.github.io/
-> 仓库：https://github.com/dehkdikuhdwdehw/Firefly.github.io
-
 # 流萤 · 萤火档案馆
 
 《崩坏：星穹铁道》角色「流萤 / Firefly」的非官方主题资料站。**八个板块各自独立成页**，纯静态 + 一个可选的本机 Node 服务，无第三方运行时依赖（字体、图片、二维码库全部本地化）。
@@ -48,13 +45,26 @@ node tools/build.mjs           # 由 src/ 生成根目录下的 9 个 HTML
 
 ## AI 模式怎么用
 
+AI 模式有两种接法，页面会按当前环境自动选：
+
+### A. 在线版：自带 Key（BYOK，无需后端）
+
+线上地址打开「对话」页 → **AI 模式** → 直接填自己的 DeepSeek API Key → 连接。
+
+- DeepSeek 的 API 允许浏览器跨域直连（会回显 `Origin`、放行 `authorization` 头），所以静态站点也能聊天，不需要任何服务器
+- Key 默认只存 `sessionStorage`（关标签页即失效），勾选「在这台设备记住」才写入 `localStorage`
+- 请求由浏览器直接发往 `api.deepseek.com`，本站不中转、不记录
+- 每个访客用自己的 Key、自己付费；站点所有者不承担调用成本
+
+### B. 本地版：扫码登录（Key 不进浏览器）
+
 1. `node server.mjs` 启动，打开 `http://127.0.0.1:8181/`
 2. 进入「对话」页，点 **AI 模式**
 3. 用手机扫二维码（手机需与电脑同一个 Wi-Fi）
 4. 在手机页面填入你自己的 DeepSeek API Key（`sk-` 开头，在 [platform.deepseek.com](https://platform.deepseek.com) 创建）
-5. 校验通过后电脑端会自动登录，之后就能真的聊下去
+5. 校验通过后电脑端会自动登录
 
-**Key 的存放**：只加密保存在运行服务那台电脑的 `.data/credential.json`（AES-256-GCM，密钥 `.data/master.key`，`0600`）。浏览器只有 `HttpOnly` 会话 Cookie，`localStorage` 与页面源码里都没有 Key。点「退出登录」会同时清除会话与已存 Key。
+**Key 的存放**：只加密保存在运行服务那台电脑的 `.data/credential.json`（AES-256-GCM，密钥 `.data/master.key`，`0600`）。浏览器只有 `HttpOnly` 会话 Cookie。点「退出登录」会同时清除会话与已存 Key。
 
 也可以不扫码，改用环境变量（`.env` 或系统环境）：
 
@@ -64,6 +74,10 @@ DEEPSEEK_MODEL=deepseek-chat                 # 默认就是它
 ```
 
 > 没有 Key 也想看效果？`MOCK_LLM=1 node server.mjs` 进入演示模式（不访问 DeepSeek，只回一段本地流式文本，界面标注「演示模式」）。仅用于开发自测。
+
+> 人设提示词在 `js/persona.js`，本机代理与在线 BYOK 共用同一份；改人设只改这一个文件。
+
+> 高级用法：想走自己的中转/代理，可在控制台执行 `localStorage.setItem('ff-api-base', 'https://你的域名/v1')` 后刷新，AI 模式会改打这个地址（需兼容 `/models` 与 `/chat/completions`）。
 
 ## 双主题
 

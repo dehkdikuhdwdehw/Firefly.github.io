@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 通用 QA 工具：无头 Chrome + CDP
  *
  * 用法：
@@ -87,6 +87,10 @@ await send("Page.enable");
 await send("Runtime.enable");
 await send("Network.enable");
 await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: dpr, mobile });
+
+if (spec.initScript) {
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: spec.initScript });
+}
 
 if (theme) {
   // 在页面脚本运行前写入主题偏好

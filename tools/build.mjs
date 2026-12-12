@@ -10,7 +10,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const shell = fs.readFileSync(path.join(ROOT, "src/shell.html"), "utf8");
-const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "src/pages.json"), "utf8"));
+const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "src/pages.json"), "utf8").replace(/^\uFEFF/, ""));
 
 const ORDER = ["profile", "skills", "build", "story", "moguang", "gallery", "chat", "about"];
 const LABEL = {
@@ -25,6 +25,7 @@ const SCRIPT_MAP = {
   theme: "js/theme.js",
   main: "js/main.js",
   qrcode: "js/qrcode.js",
+  persona: "js/persona.js",
   chat: "js/chat.js",
 };
 

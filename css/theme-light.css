@@ -401,6 +401,18 @@ html[data-theme="light"] .login__qr.is-empty {
   color: var(--ink-dim);
 }
 html[data-theme="light"] .login__qr.is-empty span { background: rgba(20, 132, 125, 0.08); }
+
+/* 在线模式：自带 Key */
+html[data-theme="light"] .byok b { color: var(--mint); }
+html[data-theme="light"] .byok__row input {
+  background: #fff;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+html[data-theme="light"] .byok__row input::placeholder { color: #8aa8ab; }
+html[data-theme="light"] .byok__remember { color: var(--ink-dim); }
+html[data-theme="light"] .byok__err[data-tone="warn"] { color: #9c4a15; }
+html[data-theme="light"] .byok__help a { color: var(--teal); border-bottom-color: rgba(20, 132, 125, 0.35); }
 html[data-theme="light"] .login__body h3 { color: var(--mint); }
 html[data-theme="light"] .login__body p { color: var(--ink-2); }
 html[data-theme="light"] .chat__notice { background: #fff; border-color: var(--line); color: var(--ink-dim); }
