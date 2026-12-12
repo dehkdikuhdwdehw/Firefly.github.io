@@ -1,3 +1,6 @@
+﻿> **线上地址（GitHub Pages）**：https://dehkdikuhdwdehw.github.io/Firefly.github.io/
+> 仓库：https://github.com/dehkdikuhdwdehw/Firefly.github.io
+
 # 流萤 · 萤火档案馆
 
 《崩坏：星穹铁道》角色「流萤 / Firefly」的非官方主题资料站。**八个板块各自独立成页**，纯静态 + 一个可选的本机 Node 服务，无第三方运行时依赖（字体、图片、二维码库全部本地化）。
