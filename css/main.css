@@ -1113,6 +1113,47 @@ main { position: relative; z-index: 3; }
 .mg-link { color: var(--amber); border-bottom: 1px solid rgba(239, 138, 69, 0.4); transition: color 0.25s, border-color 0.25s; }
 .mg-link:hover { color: #ffd6ad; border-color: #ffd6ad; }
 
+/* ---------- 末光：官方宣传影像 ---------- */
+.mg-video {
+  margin: 0 0 clamp(22px, 3.4vw, 40px);
+  border: 1px solid rgba(239, 138, 69, 0.22);
+  border-radius: var(--r-l);
+  overflow: hidden;
+  background: rgba(8, 24, 28, 0.5);
+}
+.mg-video__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #03101a;
+}
+.mg-video__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.mg-video__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(12px, 1.8vw, 18px) clamp(14px, 2vw, 22px);
+  border-top: 1px solid rgba(239, 138, 69, 0.16);
+}
+.mg-video__meta h3 {
+  font-family: var(--f-cn);
+  font-size: clamp(15px, 1.8vw, 19px);
+  letter-spacing: 0.08em;
+  color: #ffe9d6;
+  margin-bottom: 4px;
+}
+.mg-video__meta p { margin: 0; font-size: 12px; color: rgba(240, 214, 198, 0.7); letter-spacing: 0.04em; }
+.mg-video__meta .mg-link { font-size: 12.5px; white-space: nowrap; }
+
 .mg-gallery {
   display: flex;
   flex-wrap: wrap;

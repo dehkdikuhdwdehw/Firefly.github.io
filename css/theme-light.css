@@ -339,6 +339,10 @@ html[data-theme="light"] .mg-hero { border-color: rgba(169, 85, 24, 0.2); backgr
 html[data-theme="light"] .mg-hero__cap { background: linear-gradient(180deg, transparent, rgba(255, 250, 244, 0.9)); color: #5a2c10; }
 html[data-theme="light"] .mg-link { color: var(--amber); border-bottom-color: rgba(169, 85, 24, 0.4); }
 html[data-theme="light"] .mg-shot button { border-color: rgba(169, 85, 24, 0.18); }
+html[data-theme="light"] .mg-video { border-color: rgba(169, 85, 24, 0.2); background: rgba(255, 255, 255, 0.7); }
+html[data-theme="light"] .mg-video__meta { border-top-color: rgba(169, 85, 24, 0.14); }
+html[data-theme="light"] .mg-video__meta h3 { color: #6b3410; }
+html[data-theme="light"] .mg-video__meta p { color: rgba(120, 70, 40, 0.75); }
 
 /* ---------- 图集 ---------- */
 html[data-theme="light"] .chip {
