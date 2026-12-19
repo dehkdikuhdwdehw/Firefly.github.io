@@ -1791,3 +1791,18 @@ main {
   .nav, .drawer, .to-top, .lbx, .fx, .marquee, .random, .chat { display: none !important; }
   body { background: #fff; color: #111; }
 }
+/* ---------- 末光：B站播放器加载占位 ---------- */
+.mg-video__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(240, 214, 198, 0.55);
+  pointer-events: none;
+  transition: opacity 0.4s;
+  z-index: 0;
+}
+.mg-video__frame.is-ready .mg-video__loading { opacity: 0; }
+.mg-video__frame iframe { z-index: 1; }

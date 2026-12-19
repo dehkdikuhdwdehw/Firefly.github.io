@@ -18,6 +18,7 @@
 
     <section class="mg-video reveal" aria-label="官方宣传影像">
       <div class="mg-video__frame">
+        <span class="mg-video__loading">正在加载 B 站播放器…</span>
         <iframe
           src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117766845694773&amp;bvid=BV1DACxzEEy1&amp;cid=44361256549&amp;p=1"
           scrolling="no" border="0" frameborder="no" framespacing="0"
@@ -101,3 +102,15 @@
     </div>
   </div>
 </section>
+
+<script>
+  /* B 站播放器加载完成后隐藏占位提示 */
+  (function () {
+    var f = document.querySelector(".mg-video__frame");
+    var i = f && f.querySelector("iframe");
+    if (!f || !i) return;
+    var done = function () { f.classList.add("is-ready"); };
+    i.addEventListener("load", done);
+    setTimeout(function () { if (!f.classList.contains("is-ready")) f.classList.add("is-ready"); }, 8000);
+  })();
+</script>
