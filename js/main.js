@@ -661,6 +661,32 @@
     else { startBgm(); try { localStorage.setItem(PREF_KEY, "1"); } catch (_) {} }
   }
 
+  /* ---- 视频播放时让背景音乐暂停，结束后恢复 ---- */
+  let bgmHeldByVideo = false;
+  let bgmHoldTimer = 0;
+
+  function holdBgmForVideo(seconds) {
+    // 兜底计时：按分P时长 + 1.5 秒缓冲（iframe 跨域，拿不到真正的 ended 事件）
+    const sec = seconds > 0 ? seconds : 600;
+    clearTimeout(bgmHoldTimer);
+    bgmHoldTimer = setTimeout(releaseBgmFromVideo, Math.max(8, sec) * 1000 + 1500);
+
+    if (!bgmOn || bgmHeldByVideo) return;
+    bgmHeldByVideo = true;
+    if (bgm && !bgm.paused) {
+      fadeAudio(0, 400, () => { if (bgmHeldByVideo && bgm) { try { bgm.pause(); } catch (_) {} } });
+    }
+    stopSynth();
+  }
+
+  function releaseBgmFromVideo() {
+    clearTimeout(bgmHoldTimer);
+    bgmHoldTimer = 0;
+    if (!bgmHeldByVideo) return;
+    bgmHeldByVideo = false;
+    if (bgmOn) startBgm();
+  }
+
   /* ---- WebAudio 兜底合成（原「萤火夜曲」）---- */
   let AC = null, master = null, pad = [], noiseSrc = null, chimeTimer = null, synthPlaying = false;
 
@@ -796,25 +822,68 @@
 
   /* ----------------------------------------------------------------------
      12.5 视频卡片：先显示封面 + 播放按钮，点击后才注入 B 站播放器（省流量、不卡首屏）
+          多P 视频在卡片内切换（日/英/韩、第一日/第二日/第三日），不跳出页面。
+          播放时暂停背景音乐，按分P时长计时结束后恢复。
   ---------------------------------------------------------------------- */
+  function toSeconds(t) {
+    const m = /^(\d+):(\d{2})$/.exec(String(t || "").trim());
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 0;
+  }
+
   $$("[data-video-card]").forEach((card) => {
     const poster = card.querySelector(".video-card__poster");
-    const src = card.dataset.videoSrc;
-    if (!poster || !src) return;
+    const durEl = card.querySelector(".video-card__dur");
+    const pages = $$(".video-page", card);
+    if (!poster || !card.dataset.videoSrc) return;
+
+    const withAutoplay = (s) => s + (s.includes("?") ? "&" : "?") + "autoplay=1";
+
+    function playVideo(src) {
+      // 同一时间只留一个播放器：其他卡片里的 iframe 卸掉，避免声音叠在一起
+      $$("[data-video-card].is-playing").forEach((other) => {
+        if (other === card) return;
+        const f = other.querySelector("iframe");
+        if (f) f.remove();
+        other.classList.remove("is-playing");
+        const p = other.querySelector(".video-card__poster");
+        if (p) { p.removeAttribute("aria-hidden"); p.tabIndex = 0; }
+      });
+
+      let iframe = card.querySelector("iframe");
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.title = card.dataset.videoTitle || "官方视频";
+        iframe.setAttribute("allowfullscreen", "true");
+        iframe.setAttribute("allow", "fullscreen; autoplay; encrypted-media");
+        iframe.setAttribute("scrolling", "no");
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("referrerpolicy", "origin");
+        card.appendChild(iframe);
+        card.classList.add("is-playing");
+        poster.setAttribute("aria-hidden", "true");
+        poster.tabIndex = -1;
+      }
+      iframe.src = withAutoplay(src);
+      holdBgmForVideo(toSeconds(durEl ? durEl.textContent : ""));
+    }
+
     poster.addEventListener("click", () => {
       if (card.classList.contains("is-playing")) return;
-      const iframe = document.createElement("iframe");
-      iframe.src = src + (src.includes("?") ? "&" : "?") + "autoplay=1";
-      iframe.title = card.dataset.videoTitle || "官方视频";
-      iframe.setAttribute("allowfullscreen", "true");
-      iframe.setAttribute("allow", "fullscreen; autoplay; encrypted-media");
-      iframe.setAttribute("scrolling", "no");
-      iframe.setAttribute("frameborder", "0");
-      iframe.setAttribute("referrerpolicy", "origin");
-      card.appendChild(iframe);
-      card.classList.add("is-playing");
-      poster.setAttribute("aria-hidden", "true");
-      poster.tabIndex = -1;
+      playVideo(card.dataset.videoSrc);
+    });
+
+    pages.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pages.forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        const src = btn.dataset.pageSrc || card.dataset.videoSrc;
+        card.dataset.videoSrc = src;
+        if (btn.dataset.pageDur && durEl) durEl.textContent = btn.dataset.pageDur;
+        // 正在播放时换页：直接换 iframe 的地址
+        if (card.classList.contains("is-playing")) playVideo(src);
+      });
     });
   });
 
