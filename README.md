@@ -141,6 +141,7 @@ tools/qa.mjs             开发用：无头 Chrome 截图与 DOM 断言
 - [百度百科 · 流萤](https://baike.baidu.com/item/%E6%B5%81%E8%90%A4/63849747)
 - [likefirefly.com](https://likefirefly.com/)（交互形式与随机图接口）
 - [米游社 · 崩坏：星穹铁道 WIKI](https://bbs.mihoyo.com/sr/wiki/content/2674/detail)
+- [米游社 · 无名太空狂想 | 流萤•末光](https://www.miyoushe.com/sr/article/80198128)
 
 ## 已知限制
 

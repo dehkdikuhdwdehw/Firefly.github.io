@@ -1089,6 +1089,49 @@ main { position: relative; z-index: 3; }
 .mg-card h3 { font-family: var(--f-cn); font-size: 18px; letter-spacing: 0.1em; color: #ffd9b8; margin-bottom: 12px; }
 .mg-card p { font-size: 13.5px; color: rgba(240, 218, 202, 0.82); }
 
+/* ---------- 末光：官方主视觉与图 ---------- */
+.mg-hero {
+  margin: 0 0 clamp(22px, 3.4vw, 40px);
+  border: 1px solid rgba(239, 138, 69, 0.22);
+  border-radius: var(--r-l);
+  overflow: hidden;
+  background: rgba(8, 24, 28, 0.5);
+}
+.mg-hero__btn { position: relative; display: block; width: 100%; }
+.mg-hero__btn img { width: 100%; height: auto; display: block; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mg-hero__btn:hover img { transform: scale(1.025); }
+.mg-hero__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 18px 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: #f6e7dc;
+  text-align: left;
+  background: linear-gradient(180deg, transparent, rgba(20, 8, 4, 0.82));
+}
+.mg-link { color: var(--amber); border-bottom: 1px solid rgba(239, 138, 69, 0.4); transition: color 0.25s, border-color 0.25s; }
+.mg-link:hover { color: #ffd6ad; border-color: #ffd6ad; }
+
+.mg-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: clamp(22px, 3.4vw, 40px);
+}
+.mg-shot { margin: 0; }
+.mg-shot button { display: block; border-radius: var(--r-m); overflow: hidden; border: 1px solid rgba(239, 138, 69, 0.2); transition: border-color 0.4s, transform 0.4s; }
+.mg-shot button:hover { border-color: rgba(239, 138, 69, 0.45); transform: translateY(-3px); }
+.mg-shot img {
+  display: block;
+  height: clamp(260px, 40vw, 500px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 /* ==========================================================================
    GALLERY
    ========================================================================== */
