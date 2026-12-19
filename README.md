@@ -149,3 +149,16 @@ tools/qa.mjs             开发用：无头 Chrome 截图与 DOM 断言
 - 扫码页走局域网 HTTP，Key 在传输过程中未额外加密，仅建议在自己的 Wi-Fi 下使用；`--local` 模式只能在本机打开二维码链接。
 - 会话保存在内存里，重启 `server.mjs` 后需重新扫码（已存的 Key 仍在）。
 - 图片素材版权归米哈游所有，本项目仅作同人整理与非商业展示。
+## 官方影像（B 站）
+
+| 视频 | 位置 | 说明 |
+| --- | --- | --- |
+| [千星纪游PV：此刻，在同一片星空下](https://www.bilibili.com/video/BV16s421u7NP) | 故事页 | 格拉默铁骑群像，4P（中/日/英/韩） |
+| [动画短片：格拉默的余烬](https://www.bilibili.com/video/BV1us421u7sp) | 故事页 | 4P |
+| [流萤角色PV：壳中萤火](https://www.bilibili.com/video/BV1jE421A7qK) | 故事页 | 4P |
+| [虚一直构：仲夏萤火之约](https://www.bilibili.com/video/BV1WT421a7kb) | 故事页 | 线下活动主题影像 |
+| [走近星穹：流萤·海洋防火刻不容缓](https://www.bilibili.com/video/BV1u7421d7Yx) | 机制页 | 官方机制讲解 |
+| [夜间车厢：跨越星海的通讯](https://www.bilibili.com/video/BV1Dz421b7ov) | 对话页 | 三日超距通讯，3P |
+| [无名太空狂想：流萤•末光](https://www.bilibili.com/video/BV1DACxzEEy1) | 末光页 | 19 秒官方宣传影像 |
+
+视频卡片默认只加载封面（本地 webp），点击播放后才注入 B 站 iframe，避免多视频页面拖慢首屏。

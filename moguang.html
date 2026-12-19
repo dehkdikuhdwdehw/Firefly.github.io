@@ -10,11 +10,11 @@
 <meta property="og:title" content="流萤 · 末光 | 萤火档案馆" />
 <meta property="og:description" content="流萤·末光：命途由毁灭转为终末，接过无名域的格拉默遗产。资料尚未完整，如实标注。" />
 <meta property="og:image" content="assets/opt/official2.webp" />
-<link rel="icon" href="assets/img/icon_liuhui.png?v=mxu4846v" />
+<link rel="icon" href="assets/img/icon_liuhui.png?v=mxu4potq" />
 
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel.woff2?v=mxu4846v" crossorigin />
-<link rel="stylesheet" href="css/main.css?v=mxu4846v" />
-<link rel="stylesheet" href="css/theme-light.css?v=mxu4846v" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel.woff2?v=mxu4potq" crossorigin />
+<link rel="stylesheet" href="css/main.css?v=mxu4potq" />
+<link rel="stylesheet" href="css/theme-light.css?v=mxu4potq" />
 <script>
   /* 主题预置：避免刷新时闪白/闪黑 */
   (() => {
@@ -111,23 +111,24 @@
       </button>
     </figure>
 
-    <section class="mg-video reveal" aria-label="官方宣传影像">
-      <div class="mg-video__frame">
-        <span class="mg-video__loading">正在加载 B 站播放器…</span>
-        <iframe
-          src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117766845694773&amp;bvid=BV1DACxzEEy1&amp;cid=44361256549&amp;p=1"
-          scrolling="no" border="0" frameborder="no" framespacing="0"
-          allow="fullscreen" allowfullscreen="true" loading="lazy"
-          title="《崩坏：星穹铁道》无名太空狂想：「流萤•末光」"></iframe>
-      </div>
-      <div class="mg-video__meta">
-        <div>
+    <div class="mg-video-wrap reveal">
+      <article class="video-card video-card--mg" data-video-card
+        data-video-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117766845694773&amp;bvid=BV1DACxzEEy1&amp;cid=44361256549&amp;p=1"
+        data-video-title="无名太空狂想：「流萤•末光」">
+        <button class="video-card__poster" type="button" aria-label="播放：无名太空狂想「流萤•末光」">
+          <img src="assets/img/video/BV1DACxzEEy1.webp" alt="无名太空狂想 流萤·末光 封面" width="800" height="450" loading="lazy" />
+          <span class="video-card__dur">00:19</span>
+          <span class="video-card__play" aria-hidden="true"></span>
+        </button>
+        <div class="video-card__meta">
           <h3>无名太空狂想：「流萤•末光」</h3>
-          <p>官方宣传影像 · 崩坏：星穹铁道 · 2026.12.12 · 00:19</p>
+          <p>崩坏：星穹铁道 · 2026.12.12 · 官方宣传影像</p>
+          <div class="video-card__links">
+            <a href="https://www.bilibili.com/video/BV1DACxzEEy1" target="_blank" rel="noopener noreferrer">在 B 站观看 ↗</a>
+          </div>
         </div>
-        <a class="mg-link" href="https://www.bilibili.com/video/BV1DACxzEEy1" target="_blank" rel="noopener noreferrer">在 B 站观看 ↗</a>
-      </div>
-    </section>
+      </article>
+    </div>
 
     <div class="mg-grid">
       <div class="mg-quote reveal">
@@ -197,18 +198,6 @@
     </div>
   </div>
 </section>
-
-<script>
-  /* B 站播放器加载完成后隐藏占位提示 */
-  (function () {
-    var f = document.querySelector(".mg-video__frame");
-    var i = f && f.querySelector("iframe");
-    if (!f || !i) return;
-    var done = function () { f.classList.add("is-ready"); };
-    i.addEventListener("load", done);
-    setTimeout(function () { if (!f.classList.contains("is-ready")) f.classList.add("is-ready"); }, 8000);
-  })();
-</script>
 </main>
 <nav class="page-nav" aria-label="翻页">
   <div class="wrap page-nav__inner">
@@ -248,7 +237,7 @@
   <button class="lbx__nav lbx__nav--next" id="lbxNext" type="button" aria-label="下一张">›</button>
 </div>
 
-<script src="js/theme.js?v=mxu4846v" defer></script>
-<script src="js/main.js?v=mxu4846v" defer></script>
+<script src="js/theme.js?v=mxu4potq" defer></script>
+<script src="js/main.js?v=mxu4potq" defer></script>
 </body>
 </html>

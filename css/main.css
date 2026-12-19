@@ -1113,46 +1113,110 @@ main { position: relative; z-index: 3; }
 .mg-link { color: var(--amber); border-bottom: 1px solid rgba(239, 138, 69, 0.4); transition: color 0.25s, border-color 0.25s; }
 .mg-link:hover { color: #ffd6ad; border-color: #ffd6ad; }
 
-/* ---------- 末光：官方宣传影像 ---------- */
-.mg-video {
-  margin: 0 0 clamp(22px, 3.4vw, 40px);
-  border: 1px solid rgba(239, 138, 69, 0.22);
-  border-radius: var(--r-l);
-  overflow: hidden;
-  background: rgba(8, 24, 28, 0.5);
+/* ---------- 官方影像：视频卡片（末光 / 故事 / 机制 / 对话 通用） ---------- */
+.video-section { margin-top: clamp(30px, 5vw, 56px); }
+.video-section__lead { margin: -8px 0 clamp(16px, 2.4vw, 24px); font-size: 13.5px; color: var(--ink-dim); max-width: 62ch; }
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 24px);
 }
-.mg-video__frame {
+.video-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
+
+.video-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  overflow: hidden;
+  background: rgba(7, 28, 34, 0.5);
+  transition: border-color 0.4s, transform 0.4s;
+}
+.video-card:hover { border-color: var(--line-2); }
+.video-card__poster {
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #03101a;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #04121a;
 }
-.mg-video__frame iframe {
+.video-card__poster img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.86; transition: transform 0.7s, opacity 0.4s; }
+.video-card__poster:hover img { transform: scale(1.04); opacity: 1; }
+.video-card__play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.video-card__play::before {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
+  margin: auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(4, 20, 26, 0.62);
+  border: 1px solid rgba(233, 246, 243, 0.45);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s, background 0.3s;
 }
-.mg-video__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: clamp(12px, 1.8vw, 18px) clamp(14px, 2vw, 22px);
-  border-top: 1px solid rgba(239, 138, 69, 0.16);
+.video-card__poster:hover .video-card__play::before { transform: scale(1.08); background: rgba(4, 20, 26, 0.8); }
+.video-card__play::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-left: 15px solid #fff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
 }
-.mg-video__meta h3 {
+.video-card__dur {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #eaf7f4;
+  font-family: var(--f-latin);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.video-card__meta { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.video-card__meta h3 {
   font-family: var(--f-cn);
-  font-size: clamp(15px, 1.8vw, 19px);
-  letter-spacing: 0.08em;
-  color: #ffe9d6;
-  margin-bottom: 4px;
+  font-size: clamp(15px, 1.6vw, 17px);
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  line-height: 1.45;
 }
-.mg-video__meta p { margin: 0; font-size: 12px; color: rgba(240, 214, 198, 0.7); letter-spacing: 0.04em; }
-.mg-video__meta .mg-link { font-size: 12.5px; white-space: nowrap; }
+.video-card__meta p { margin: 0; font-size: 11.5px; color: var(--ink-dim); }
+.video-card__links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.video-card__links a { font-size: 11.5px; color: var(--teal); border-bottom: 1px dotted rgba(95, 222, 210, 0.4); transition: color 0.25s; }
+.video-card__links a:hover { color: #fff; }
+.video-card iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  z-index: 3;
+  background: #000;
+}
+.video-card.is-playing .video-card__poster { visibility: hidden; }
+
+/* 末光页里的单张视频卡片 */
+.mg-video-wrap { margin: 0 0 clamp(22px, 3.4vw, 40px); }
+.video-card--mg { border-color: rgba(239, 138, 69, 0.22); background: rgba(8, 24, 28, 0.5); }
+.video-card--mg .video-card__meta h3 { color: #ffe9d6; }
+.video-card--mg .video-card__meta p { color: rgba(240, 214, 198, 0.7); }
+.video-card--mg .video-card__links a { color: var(--amber); border-bottom-color: rgba(239, 138, 69, 0.4); }
+.video-card--mg .video-card__links a:hover { color: #ffd6ad; }
 
 .mg-gallery {
   display: flex;
@@ -1732,6 +1796,8 @@ main {
   .stat { padding: 14px 10px; }
   .stat:last-child { grid-column: span 2; }
   .cards-3, .likes, .extra-grid, .mg-cards, .about-grid, .story-meta, .eidolons, .voices__grid { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+  .video-card__meta { padding: 11px 12px 13px; }
   .timeline { padding-left: 26px; }
   .tl__dot { left: -26px; margin-left: 2px; }
   .tl:hover { transform: none; }
@@ -1791,18 +1857,3 @@ main {
   .nav, .drawer, .to-top, .lbx, .fx, .marquee, .random, .chat { display: none !important; }
   body { background: #fff; color: #111; }
 }
-/* ---------- 末光：B站播放器加载占位 ---------- */
-.mg-video__loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: rgba(240, 214, 198, 0.55);
-  pointer-events: none;
-  transition: opacity 0.4s;
-  z-index: 0;
-}
-.mg-video__frame.is-ready .mg-video__loading { opacity: 0; }
-.mg-video__frame iframe { z-index: 1; }

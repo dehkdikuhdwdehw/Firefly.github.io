@@ -795,6 +795,30 @@
   }
 
   /* ----------------------------------------------------------------------
+     12.5 视频卡片：先显示封面 + 播放按钮，点击后才注入 B 站播放器（省流量、不卡首屏）
+  ---------------------------------------------------------------------- */
+  $$("[data-video-card]").forEach((card) => {
+    const poster = card.querySelector(".video-card__poster");
+    const src = card.dataset.videoSrc;
+    if (!poster || !src) return;
+    poster.addEventListener("click", () => {
+      if (card.classList.contains("is-playing")) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = src + (src.includes("?") ? "&" : "?") + "autoplay=1";
+      iframe.title = card.dataset.videoTitle || "官方视频";
+      iframe.setAttribute("allowfullscreen", "true");
+      iframe.setAttribute("allow", "fullscreen; autoplay; encrypted-media");
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("referrerpolicy", "origin");
+      card.appendChild(iframe);
+      card.classList.add("is-playing");
+      poster.setAttribute("aria-hidden", "true");
+      poster.tabIndex = -1;
+    });
+  });
+
+  /* ----------------------------------------------------------------------
      13. 站内锚点平滑滚动（考虑固定导航高度）
   ---------------------------------------------------------------------- */
   document.addEventListener("click", (e) => {
